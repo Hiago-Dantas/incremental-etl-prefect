@@ -1,0 +1,14 @@
+# Optional: run source and warehouse on PostgreSQL instead of SQLite.
+#   docker compose up -d
+#   export SOURCE_URL=postgresql+psycopg://etl:etl@localhost:5433/erp
+#   export DW_URL=postgresql+psycopg://etl:etl@localhost:5433/dw
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: etl
+      POSTGRES_PASSWORD: etl
+      POSTGRES_DB: erp
+    ports: ["5433:5432"]
+    volumes:
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
